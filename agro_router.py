@@ -53,7 +53,7 @@ PROFILES = {
     "4": {
         "title": "Уровень 4 — Агрохолдинг и точное земледелие",
         "for_whom": "Для инженеров и аналитиков: карты NDVI, валидный JSON для ГИС, скрипты на Python",
-        "model_label": "DeepSeek-V3.2",
+        "model_label": "DeepSeek-R1",
         "model_url": "https://chat.deepseek.com/",
         "provider": "deepseek",
         "reason": "демонстрирует максимальную точность при генерации программного кода и структур JSON",
@@ -112,13 +112,13 @@ def ask_gigachat(messages: list, env: dict) -> str:
         verify_ssl_certs=False,
         timeout=90,
     ) as giga:
-        response = giga.chat({"messages": messages})
+        response = giga.chat({"messages": messages, "temperature": 0.2, "top_p": 0.9})
         return response.choices[0].message.content
 
 
 def ask_openai_compatible(messages: list, url: str, api_key: str, model: str) -> str:
     """Запрос к DeepSeek или Qwen на стандартной библиотеке Python (0 дополнительных установок)."""
-    payload = json.dumps({"model": model, "messages": messages, "temperature": 0.2}).encode("utf-8")
+    payload = json.dumps({"model": model, "messages": messages, "temperature": 0.2, "top_p": 0.9}).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=payload,

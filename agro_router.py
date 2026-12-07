@@ -167,14 +167,13 @@ def run_online_chat(provider: str, cfg: dict, system_prompt: str, env: dict) -> 
                 reply = ask_gigachat(messages, env)
             elif provider == "deepseek":
                 reply = ask_openai_compatible(
-                    messages, "https://api.deepseek.com/chat/completions", env["DEEPSEEK_KEY"], "deepseek-chat"
-                )
+                    messages, "https://api.deepseek.com/chat/completions", env["DEEPSEEK_KEY"], env.get("DEEPSEEK_MODEL") or "deepseek-reasoner")
             else:
                 reply = ask_openai_compatible(
                     messages,
                     "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
                     env["QWEN_KEY"],
-                    "qwen-plus",
+                    env.get("QWEN_MODEL") or "qwen3-235b-a22b",
                 )
 
             messages.append({"role": "assistant", "content": reply})
@@ -196,6 +195,8 @@ def run_online_chat(provider: str, cfg: dict, system_prompt: str, env: dict) -> 
             print(f"\n[!] Не удалось получить ответ от API ({err}).")
             print("Совет: проверьте ключ в файле .env и интернет, либо используйте офлайн-режим.")
             messages.pop()
+            run_offline_mode(cfg, system_prompt, first_question=user_text)
+            break
 
 
 def run_offline_mode(cfg: dict, system_prompt: str, first_question: str = "") -> None:
@@ -281,7 +282,7 @@ def main() -> None:
         print("\nШАГ 3. Выберите режим работы:")
         print(f"  [1] Запустить живой онлайн-чат с {cfg['model_label']}")
         print("  [2] Только сформировать умный промпт (офлайн, без отправки в сеть)")
-        mode = input("Ваш выбор [1]: ").strip() or "1"
+        mode = input("Ваш выбор: ").strip() or "1"
         if mode == "1":
             run_online_chat(provider, cfg, system_prompt, env)
         else:
@@ -292,7 +293,7 @@ def main() -> None:
         print("ШАГ 3. Выберите режим работы:")
         print("  [1] Запустить живой онлайн-чат через резервный GigaChat (с вашим умным промптом)")
         print(f"  [2] Сформировать умный промпт офлайн для вставки в {cfg['model_label']}")
-        mode = input("Ваш выбор [1]: ").strip() or "1"
+        mode = input("Ваш выбор: ").strip() or "1"
         if mode == "1":
             run_online_chat("gigachat", cfg, system_prompt, env)
         else:

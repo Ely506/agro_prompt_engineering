@@ -110,7 +110,7 @@ pip install gigachat
 # GigaChat (Уровень 1, а также резервный канал при наличии ключа)
 GIGACHAT_KEY=ваш_ключ_gigachat
 GIGACHAT_SCOPE=GIGACHAT_API_PERS
-GIGACHAT_MODEL=GigaChat-Max
+GIGACHAT_MODEL=GigaChat-3-Ultra
 # Путь к корневому сертификату НУЦ Минцифры РФ для проверки SSL (verify_ssl_certs=True)
 # GIGACHAT_CA_BUNDLE=russian_trusted_root_ca_pem.crt
 
